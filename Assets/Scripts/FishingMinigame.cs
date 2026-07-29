@@ -4,7 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class FishingMinigame : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class FishingMinigame : MonoBehaviour, IPointerDownHandler
 {
     public float circleLingerTime = 10;
     public float circleVerticalBuffer = 50;
@@ -24,24 +24,25 @@ public class FishingMinigame : MonoBehaviour, IPointerEnterHandler, IPointerExit
         RandomizeCirclesSpotOnMinigameScreen();
     }
 
-    public void OnPointerEnter(PointerEventData eventData)
+    private void OnPointerDown(PointerEventData eventData)
     {
         idleSkilling.wantToApplyMinigameBonus = true;
         uiManager.ApplyMinigameBonusVFX();
     }
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        idleSkilling.wantToApplyMinigameBonus = false;
-        uiManager.UnapplyMinigameBonusVFX();
-    }
-
     void RandomizeCirclesSpotOnMinigameScreen()
     {
         float panelWidth = 1640f;
         float panelHeight = 800f;
         float spawnPosX = Random.Range(0, panelWidth);
         float spawnPosY = Random.Range(0, panelHeight);
+        ResetMinigameBonus();
         PlaceCircle(spawnPosX, spawnPosY);
+    }
+
+    void ResetMinigameBonus()
+    {
+        idleSkilling.wantToApplyMinigameBonus = false;
+        uiManager.UnapplyMinigameBonusVFX();
     }
 
     void PlaceCircle(float spawnPosX, float spawnPosY)
@@ -54,5 +55,10 @@ public class FishingMinigame : MonoBehaviour, IPointerEnterHandler, IPointerExit
     {
         yield return new WaitForSeconds(circleLingerTime);
         RandomizeCirclesSpotOnMinigameScreen();
+    }
+
+    void IPointerDownHandler.OnPointerDown(PointerEventData eventData)
+    {
+        OnPointerDown(eventData);
     }
 }

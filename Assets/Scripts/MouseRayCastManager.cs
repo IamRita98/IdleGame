@@ -53,6 +53,7 @@ public class MouseRayCastManager : MonoBehaviour
 
     void DetectClickedObject()
     {
+        if (StateMachine.instance.state != StateMachine.State.Moving) return;
         RaycastHit hit;
         if(Physics.Raycast(mainCamera.ScreenPointToRay(Input.mousePosition), out hit, maxRaycastDistance, clickableLayers))
         {

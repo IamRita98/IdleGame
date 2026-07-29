@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -32,8 +33,8 @@ public class IdleSkilling : MonoBehaviour
 
     private void Update()
     {
-        if (!isSkilling) return;
-        if (playerMovement.currentState != PlayerState.skilling) StopSkilling();
+        if (StateMachine.instance.state != StateMachine.State.Minigame) return;
+        if (playerMovement.currentState != PlayerState.skilling || Input.GetKeyDown(KeyCode.Escape) || Input.GetKeyDown(KeyCode.Mouse1)) StopSkilling();
 
         //UpdateProgress of skilling
         if (!wantToApplyMinigameBonus) progressTimer += Time.deltaTime;
@@ -59,6 +60,7 @@ public class IdleSkilling : MonoBehaviour
         baseTimeToFinishGathering = gatheringSpot.baseHarvestTime;
         baseGatherAmount = gatheringSpot.baseHarvestAmount;
 
+        StateMachine.instance.state = StateMachine.State.Minigame;
         switch (gatheringSpot.tag)
         {
             case ("FishingSpot"):
@@ -102,7 +104,7 @@ public class IdleSkilling : MonoBehaviour
 
     void StopSkilling()
     {
-        isSkilling = false;
+        StateMachine.instance.state = StateMachine.State.Moving;
         uiManager.StopSkillingUI();
         playerMovement.currentState = PlayerState.idle;
     }

@@ -57,7 +57,7 @@ public class PlayerMovement : MonoBehaviour
         currentState = PlayerState.walking;
         if(skillToWalkTowards != null)
         {
-            if (Vector3.Distance(transform.position, skillToWalkTowards.transform.position) <= minimumDistance + extraSpaceLeftBetweenSkillAndPlayer)
+            if (Vector3.Distance(transform.position, skillToWalkTowards.transform.position) <= minimumDistance + extraSpaceLeftBetweenSkillAndPlayer) //Prob change this to be a raycast at feet to check when they arrive then Stop()
             {
                 idleSkilling.DetermineSkillingType(skillToWalkTowards);
                 StopPlayer();
