@@ -25,7 +25,6 @@ public class PlayerMovement : MonoBehaviour
     public bool checkForArrival = false;
     public bool playerWantsToSkill = false;
     GameObject skillToWalkTowards;
-    float extraSpaceLeftBetweenSkillAndPlayer = 2.5f;
     PlayerItemManager playerItemManager;
 
     public PlayerState currentState;

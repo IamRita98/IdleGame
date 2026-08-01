@@ -14,7 +14,6 @@ public class IdleSkilling : MonoBehaviour
     UIManager uiManager;
     PlayerMovement playerMovement;
     Item itemToGather;
-    bool isSkilling = false;
     float progressTimer;
     GameObject skillingLocationGO;
     public bool wantToApplyMinigameBonus = false;
