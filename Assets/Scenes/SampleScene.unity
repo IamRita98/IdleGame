@@ -456,6 +456,79 @@ NavMeshAgent:
   m_BaseOffset: 1
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!4 &475388261 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 700938496183098677, guid: 1eb4edfed43495c46a5b4769771cfd69, type: 3}
+  m_PrefabInstance: {fileID: 4631053529573014998}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &564517403
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 564517404}
+  - component: {fileID: 564517405}
+  - component: {fileID: 564517406}
+  m_Layer: 0
+  m_Name: TerrainCheckCollider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &564517404
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 564517403}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.044, y: -0.416, z: 0.012}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 475388261}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &564517405
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 564517403}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.6316371
+  m_Height: 1.2632742
+  m_Direction: 1
+  m_Center: {x: -0.0148561, y: -0.25273174, z: 0.006652832}
+--- !u!114 &564517406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 564517403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 584cdd531286f7b42ad498bdb3740ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
@@ -726,6 +799,7 @@ GameObject:
   - component: {fileID: 847222773}
   - component: {fileID: 847222774}
   - component: {fileID: 847222775}
+  - component: {fileID: 847222776}
   m_Layer: 0
   m_Name: GameManagers
   m_TagString: GameManager
@@ -805,6 +879,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   state: 0
+--- !u!114 &847222776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 847222769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 557397846b55fe04c8c8cac04039d645, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  GROUNDLAYER: 6
+  SKILLLAYER: 7
 --- !u!1 &889627427
 GameObject:
   m_ObjectHideFlags: 0
@@ -1464,7 +1552,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 700938496183098677, guid: 1eb4edfed43495c46a5b4769771cfd69, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 564517404}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7944400261964757372, guid: 1eb4edfed43495c46a5b4769771cfd69, type: 3}
       insertIndex: 2
