@@ -23,6 +23,7 @@ public class PlayerMovement : MonoBehaviour
     Vector3 targetPos;
     Rigidbody rb;
     public bool checkForArrival = false;
+    public bool playerWantsToSkill = false;
     GameObject skillToWalkTowards;
     float extraSpaceLeftBetweenSkillAndPlayer = 2.5f;
     PlayerItemManager playerItemManager;
@@ -43,11 +44,13 @@ public class PlayerMovement : MonoBehaviour
     {
         MouseRayCastManager.PlayerWantsToMove += MovePlayer;
         MouseRayCastManager.PlayerWantsToSkill += MoveToSkill;
+        CheckForSkillCollision.OnSkillCollision += SkillCollision;
     }
     private void OnDisable()
     {
         MouseRayCastManager.PlayerWantsToMove -= MovePlayer;
         MouseRayCastManager.PlayerWantsToSkill -= MoveToSkill;
+        CheckForSkillCollision.OnSkillCollision -= SkillCollision;
     }
 
     private void Update()
@@ -55,7 +58,7 @@ public class PlayerMovement : MonoBehaviour
         Controls();
         if (!checkForArrival) return;
         currentState = PlayerState.walking;
-        if(skillToWalkTowards != null)
+/*        if(skillToWalkTowards != null)
         {
             if (Vector3.Distance(transform.position, skillToWalkTowards.transform.position) <= minimumDistance + extraSpaceLeftBetweenSkillAndPlayer) //Prob change this to be a raycast at feet to check when they arrive then Stop()
             {
@@ -63,7 +66,15 @@ public class PlayerMovement : MonoBehaviour
                 StopPlayer();
             }
         }
-        else if (Vector3.Distance(transform.position, targetPos) <= minimumDistance) StopPlayer();
+        else if (Vector3.Distance(transform.position, targetPos) <= minimumDistance) StopPlayer();*/
+    }
+
+    void SkillCollision(CapsuleCollider skillCollider)
+    {
+        if (!playerWantsToSkill) return;
+        StopPlayer();
+        idleSkilling.DetermineSkillingType(skillToWalkTowards);
+        skillCollider.enabled = false;
     }
 
     void Controls()
@@ -91,13 +102,15 @@ public class PlayerMovement : MonoBehaviour
     void StopPlayer()
     {
         if (currentState != PlayerState.skilling) currentState = PlayerState.idle;
-        skillToWalkTowards = null;
+        //skillToWalkTowards = null;
         checkForArrival = false;
+        agent.destination = transform.position;
         rb.velocity = Vector3.zero;
     }
 
     void MoveToSkill(GameObject goClicked, Vector3 clickPos)
     {
+        playerWantsToSkill = true;
         skillToWalkTowards = goClicked;
         if (Vector3.Distance(transform.position, goClicked.transform.position) > minimumDistance) MovePlayer(clickPos);
     }

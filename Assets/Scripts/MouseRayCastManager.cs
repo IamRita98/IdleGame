@@ -58,8 +58,8 @@ public class MouseRayCastManager : MonoBehaviour
         if(Physics.Raycast(mainCamera.ScreenPointToRay(Input.mousePosition), out hit, maxRaycastDistance, clickableLayers))
         {
             if (clickEffect != null) Instantiate(clickEffect, hit.point += new Vector3(0, .1f, 0), clickEffect.transform.rotation);
-            if(hit.collider.gameObject.layer == GROUND) PlayerWantsToMove?.Invoke(hit.point);
-            else if (hit.collider.gameObject.layer == SKILL) PlayerWantsToSkill?.Invoke(hit.collider.gameObject, hit.point);
+            if(hit.collider.gameObject.layer == Constants.instance.GROUNDLAYER) PlayerWantsToMove?.Invoke(hit.point);
+            else if (hit.collider.gameObject.layer == Constants.instance.SKILLLAYER) PlayerWantsToSkill?.Invoke(hit.collider.gameObject, hit.point);
         }
     }
 }
