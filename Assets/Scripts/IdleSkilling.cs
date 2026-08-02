@@ -75,7 +75,6 @@ public class IdleSkilling : MonoBehaviour
         timeToFinishGathering = CalcTimeToFinishGathering(fishingStat);
         itemToGather = gatheringSpot.GetItemFromPool();
         progressTimer = 0;
-        isSkilling = true;
     }
 
     float CalcTimeToFinishGathering(int level)
