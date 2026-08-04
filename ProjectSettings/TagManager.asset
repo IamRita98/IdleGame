@@ -9,6 +9,7 @@ TagManager:
   - FishingSpot
   - FishingMouseCircle
   - FishingMinigame
+  - WoodcuttingSpot
   layers:
   - Default
   - TransparentFX

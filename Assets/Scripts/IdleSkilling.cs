@@ -47,7 +47,8 @@ public class IdleSkilling : MonoBehaviour
 
             //Loop skilling from the start, can maybe make this a bit more efficient since we already know what skill
             //player is engaged w/ but I don't think it's a big deal rn
-            DetermineSkillingType(skillingLocationGO);
+            //DetermineSkillingType(skillingLocationGO);
+            Invoke(currentSkillEngagedWith,0f);
         }
     }
 
@@ -63,11 +64,13 @@ public class IdleSkilling : MonoBehaviour
         switch (gatheringSpot.tag)
         {
             case ("FishingSpot"):
-                currentSkillEngagedWith = "Fishing"; Fish(); break;
+                currentSkillEngagedWith = "Fishing"; Fishing(); break;
+            case ("WoodcuttingSpot"):
+                currentSkillEngagedWith = "Woodcutting"; Woodcutting(); break;
         }
     }
 
-    void Fish()
+    void Fishing()
     {
         uiManager.FishingUI();
         fishingMinigame = GameObject.FindGameObjectWithTag("FishingMinigame").GetComponent<FishingMinigame>();
@@ -75,6 +78,16 @@ public class IdleSkilling : MonoBehaviour
         timeToFinishGathering = CalcTimeToFinishGathering(fishingStat);
         itemToGather = gatheringSpot.GetItemFromPool();
         progressTimer = 0;
+    }
+
+    void Woodcutting()
+    {
+        //uiManager.WoodcuttingUI();
+        //woodCuttingMinigame = WoodcuttingMinigame.instance;
+        //int woodcuttingStat = stats.fishingLevel;
+        //timeToFinishGather = CalcTimeToFinishGathering(woodcuttingStat)
+        //itemToGather = gatheringSpot.GetIremFromPool();
+        //progressTimer = 0;
     }
 
     float CalcTimeToFinishGathering(int level)
@@ -97,6 +110,8 @@ public class IdleSkilling : MonoBehaviour
         {
             case "Fishing":
                 stats.GainFishingXP(itemToGather.xpToGainOnGather); break;
+            case "Woodcutting":
+                break;
         }
     }
 
