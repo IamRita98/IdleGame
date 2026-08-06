@@ -6,7 +6,7 @@ public enum GatheringSpotType
 {
     Fishing,
     Mining,
-    Logging,
+    Woodcutting,
 }
 public class GatheringSpot : MonoBehaviour
 {
@@ -27,6 +27,10 @@ public class GatheringSpot : MonoBehaviour
     /// </summary>
     /// <param name="randomNumberRolled"></param>
     /// <returns></returns>
+    /// 
+    public List<Item> poolOfBonusMaterials = new List<Item>();
+
+    public List<int> oddsForEachBonusItemInPool = new List<int>();
     public Item GetItemFromPool()
     {
         int randomNumberRolled = Random.Range(0, 100);
